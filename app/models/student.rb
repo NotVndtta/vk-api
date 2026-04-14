@@ -1,4 +1,5 @@
 # typed: strict
+
 class Student < ApplicationRecord
   extend T::Sig
 
@@ -16,8 +17,11 @@ class Student < ApplicationRecord
 
   sig { void }
   def school_class_belongs_to_school
-    return if school.blank? || school_class.blank?
-    return if school_class.school_id == school_id
+    current_school = school
+    current_school_class = school_class
+
+    return if current_school.nil? || current_school_class.nil?
+    return if current_school_class.school_id == current_school.id
 
     errors.add(:school_class, "must belong to the specified school")
   end
