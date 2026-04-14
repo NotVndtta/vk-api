@@ -6,7 +6,6 @@ class CreateSchoolClasses < ActiveRecord::Migration[8.0]
       t.string :letter
       t.integer :students_count, null: false, default: 0
 
-
       t.timestamps
     end
 

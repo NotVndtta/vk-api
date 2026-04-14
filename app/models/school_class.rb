@@ -3,8 +3,8 @@ class SchoolClass < ApplicationRecord
 
   validates :number, :letter, presence: true
 
-  alidates :letter, uniqueness: { 
-    scope: [:school_id, :number], 
+  validates :letter, uniqueness: {
+    scope: [:school_id, :number],
     case_sensitive: false
   }
 end

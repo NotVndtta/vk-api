@@ -9,7 +9,7 @@ class Api::V1::BaseController < ApplicationController
     end
 
     unless @current_student
-      render json: { description: 'Invalid authorization' }, status: :unauthorized
+      render json: {description: "Invalid authorization"}, status: :unauthorized
     end
   end
 end

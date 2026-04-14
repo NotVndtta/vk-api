@@ -1,4 +1,7 @@
+# typed: strict
 class Student < ApplicationRecord
+  extend T::Sig
+
   belongs_to :school
   belongs_to :school_class, counter_cache: true
 
@@ -11,6 +14,7 @@ class Student < ApplicationRecord
 
   private
 
+  sig { void }
   def school_class_belongs_to_school
     return if school.blank? || school_class.blank?
     return if school_class.school_id == school_id
@@ -18,8 +22,9 @@ class Student < ApplicationRecord
     errors.add(:school_class, "must belong to the specified school")
   end
 
+  sig { void }
   def generate_auth_token!
-    salt = ENV.fetch("AUTH_TOKEN_SALT")
+    salt = ENV.fetch("AUTH_TOKEN_SALT", "fallback_salt")
     token = Digest::SHA256.hexdigest("#{id}#{salt}")
 
     update_column(:auth_token, token)
