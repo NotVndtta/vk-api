@@ -1,3 +1,5 @@
+# typed: true
+
 class StudentSerializer
   include Alba::Resource
 
