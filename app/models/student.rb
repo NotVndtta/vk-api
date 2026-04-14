@@ -1,0 +1,27 @@
+class Student < ApplicationRecord
+  belongs_to :school
+  belongs_to :school_class, counter_cache: true
+
+  after_create :generate_auth_token!
+
+  validates :first_name, :last_name, :surname, presence: true
+  validates :auth_token, uniqueness: true, allow_nil: true
+
+  validate :school_class_belongs_to_school
+
+  private
+
+  def school_class_belongs_to_school
+    return if school.blank? || school_class.blank?
+    return if school_class.school_id == school_id
+
+    errors.add(:school_class, "must belong to the specified school")
+  end
+
+  def generate_auth_token!
+    salt = ENV.fetch("AUTH_TOKEN_SALT")
+    token = Digest::SHA256.hexdigest("#{id}#{salt}")
+
+    update_column(:auth_token, token)
+  end
+end

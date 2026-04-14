@@ -29,6 +29,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: vk_api_development
+      AUTH_TOKEN_SALT: ${AUTH_TOKEN_SALT}
     command: bash -c "bundle exec rails db:prepare && bundle exec rails server -b 0.0.0.0 -p 3000"
 
 volumes:
