@@ -43,6 +43,10 @@ group :development, :test do
   gem "standard-rails", require: false
   gem "standard-sorbet", require: false
 
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "faker"
+
   gem "sorbet", require: false
   gem "sorbet-runtime"
   gem "tapioca", require: false
