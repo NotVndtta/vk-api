@@ -3,3 +3,7 @@
 --ignore=tmp/
 --ignore=vendor/
 --suppress-payload-superclass-redefinition-for=RDoc::Markup::Heading
+--ignore=spec
+--ignore=config/initializers/rswag_ui.rb
+--ignore=config/initializers/rswag_api.rb
+--ignore=config/routes.rb

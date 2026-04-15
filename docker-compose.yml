@@ -9,7 +9,8 @@ services:
       POSTGRES_DB: vk_api_development
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
+    networks:
+      - app_net
 
   web:
     build: .
@@ -29,7 +30,16 @@ services:
       POSTGRES_DB: vk_api_development
       AUTH_TOKEN_SALT: ${AUTH_TOKEN_SALT}
     command: bash -c "bundle exec rails db:prepare && bundle exec rails server -b 0.0.0.0 -p 3000"
+    networks:
+      - app_net
 
 volumes:
   postgres_data:
   bundle_data:
+
+networks:
+  app_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.250.1.0/24

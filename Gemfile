@@ -20,6 +20,9 @@ gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 gem "alba"
+
+gem "rswag-api"
+gem "rswag-ui"
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
@@ -46,6 +49,8 @@ group :development, :test do
   gem "rspec-rails"
   gem "factory_bot_rails"
   gem "faker"
+
+  gem "rswag-specs"
 
   gem "sorbet", require: false
   gem "sorbet-runtime"

@@ -53,8 +53,8 @@ module Api
         }, status: :method_not_allowed
       end
 
-      sig { void }
-      def handle_not_found
+      sig { params(_exception: ActiveRecord::RecordNotFound).void }
+      def handle_not_found(_exception)
         render json: {description: "Invalid student ID"}, status: :bad_request
       end
     end
